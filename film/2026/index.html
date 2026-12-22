@@ -483,7 +483,7 @@ for(const event of ['fullscreenchange','webkitfullscreenchange']){
  document.addEventListener(event,()=>{if(expanded()&&!nativeFull())displayBoard(false)})
 }
 new ResizeObserver(fitBoard).observe(board);
-const fanIds=[34,45,56,51,52];
+const fanIds=[34,45,31,51,52];
 $('#fan').innerHTML=fanIds.map((id,i)=>'<img src="'+get(id).poster+'" style="--i:'+(i-2)+';--n:'+Math.abs(i-2)+'" alt="'+esc(get(id).title)+'">').join('');
 const detail=$('#detail'),picker=$('#picker');
 const viewer=$('#viewer');
