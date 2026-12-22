@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>2026 · 我的观影年鉴</title><meta name="theme-color" content="#151517">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Film wrap-up 2026</title><meta name="theme-color" content="#151517">
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#f4f0e8;--dim:#a09e9b;--accent:#ff724e;--line:#363638;--bg:#151517;--mono:'SF Mono',ui-monospace,monospace}
 body{margin:0;background:var(--bg);color:var(--paper);font:14px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
 main{width:min(1180px,90%);margin:auto}
-header,.heading,.tools,.line,.eyebrow,#summary,.row,.nav,.top{display:flex;align-items:center}
-header{position:relative;overflow:hidden;justify-content:space-between;padding:30px 0 24px;border-bottom:1px solid var(--line);isolation:isolate}
+header,.heading,.tools,.line,.eyebrow,.row,.nav,.top{display:flex;align-items:center}
+header{position:relative;overflow:hidden;justify-content:space-between;min-height:clamp(132px,12vw,164px);padding:26px 0 28px;border-bottom:1px solid var(--line);isolation:isolate}
 .eyebrow{color:var(--accent);font:700 11px var(--mono);letter-spacing:2.5px;gap:11px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,4vw,58px);letter-spacing:-.06em;font-weight:800;line-height:1.16;margin:6px 0 9px}
-h1 em{font:italic bold 1.18em/.98 Georgia,serif;letter-spacing:-.065em;margin-right:7px}
-#summary{font-size:13px;color:#b7b5b1;gap:14px}#summary b{color:var(--paper);font:600 14px var(--mono)}#summary i{width:3px;height:3px;border-radius:50%;background:#79797b}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(28px,4.02vw,56px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.045em;white-space:nowrap}
+h1 em{font-style:italic;letter-spacing:-.06em}
 #fan{position:absolute;right:0;bottom:0;width:425px;height:100%;z-index:-1;background:radial-gradient(ellipse at 50% 80%,#81463270,transparent 70%)}
 #fan img{position:absolute;width:26%;height:auto;aspect-ratio:2/3;object-fit:cover;bottom:-20%;left:calc(37% + var(--i)*16%);border:2px solid #f7ecd9;border-radius:4px;transform-origin:bottom center;transform:translateY(calc(var(--n)*10%)) rotate(calc(var(--i)*10deg));box-shadow:-6px 0 18px #0009}
 .heading,.top{justify-content:space-between;gap:12px}.heading{margin:24px 0 14px;flex-wrap:wrap}#ranking .heading{justify-content:flex-end;margin:14px 0 10px}
@@ -76,7 +76,7 @@ main{width:93%}#fan{width:310px;bottom:10px;right:-18px}#fan img{bottom:-14%}
 .label{width:76px;font-size:17px}.line{gap:10px}
 }
 @media(max-width:620px){
-main{width:92%}header{padding:24px 0 19px}h1{font-size:32px;letter-spacing:-.07em}.eyebrow{font-size:9px;gap:6px;letter-spacing:1.2px}#fan{width:190px;bottom:14px;right:-22px}#fan img{border-width:1px;bottom:-1%}#summary{font-size:11px;gap:6px}#summary b{font-size:12px}
+main{width:92%}header{padding:24px 0 19px}.eyebrow{font-size:9px;gap:6px;letter-spacing:1.2px}#fan{width:190px;bottom:14px;right:-22px}#fan img{border-width:1px;bottom:-1%}
 h2{font-size:18px}.heading{margin:19px 0 11px;gap:10px}.tools{gap:5px}.tools button{padding:0 8px;font-size:12px;min-height:32px}
 #download svg{display:none}
 .label{width:66px;font-size:16px}.lane{min-height:54px;gap:4px;padding:3px 6px}.mini img{width:32px;height:47px}
@@ -85,8 +85,8 @@ h2{font-size:18px}.heading{margin:19px 0 11px;gap:10px}.tools{gap:5px}.tools but
 .detail{padding:16px;gap:14px;grid-template-columns:29% 1fr}.info{display:contents}.detail .large{grid-column:1;grid-row:1}.bio{grid-column:2;grid-row:1}.below{grid-column:1/-1}h3{font-size:21px;margin:4px 0 9px}dl{font-size:12px;grid-template-columns:50px 1fr;row-gap:6px}dt{font-size:11px}.top{padding:11px 14px}.nav{gap:5px}
 #dock div{font-size:13px}#toast{font-size:12px}
 }
-@media(max-width:420px){#fan{width:148px;right:-8px}#fan img{bottom:4%}h1{font-size:29px}.tools button{padding:0 6px}.tools{gap:4px}.heading{gap:7px}.line{gap:7px}}
-@media(max-width:360px){#fan{width:114px}#summary{font-size:10px}}
+@media(max-width:420px){#fan{width:148px;right:-8px}#fan img{bottom:4%}.tools button{padding:0 6px}.tools{gap:4px}.heading{gap:7px}.line{gap:7px}}
+@media(max-width:360px){#fan{width:114px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 select{appearance:none;-webkit-appearance:none;background:#212123 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23bbbbbb' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:28px}
@@ -198,30 +198,26 @@ button:hover>.stub{transform:rotate(0) scale(1.025)}
 
 .stub.tokyo svg{mask:radial-gradient(circle at 75.8% 0,transparent 4px,#000 4.5px),radial-gradient(circle at 75.8% 100%,transparent 4px,#000 4.5px);mask-composite:intersect}
 
-#yearLink{display:inline-flex;align-items:center;gap:8px;margin-left:24px;align-self:center;padding:8px 15px 8px 12px;color:#ffad91;border:1px solid #ff8d624d;background:#ff754d12;border-radius:99px;text-decoration:none;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;letter-spacing:.02em;white-space:nowrap}
+#yearLink{display:inline-flex;align-items:center;gap:8px;align-self:center;padding:8px 15px 8px 12px;color:#ffad91;border:1px solid #ff8d624d;background:#ff754d12;border-radius:99px;text-decoration:none;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;letter-spacing:.02em;white-space:nowrap}
 #yearLink:hover{background:#fa825b;color:#211611}
 #yearLink svg{width:15px;height:15px;fill:currentColor}
-.intro h1 em{margin-right:14px}.intro h1{display:flex;align-items:center;flex-wrap:wrap}
-@media(max-width:920px){#yearLink{margin-left:13px;padding:6px 10px}#fan{width:30vw}}
+.headline{display:flex;align-items:center;gap:clamp(14px,1.8vw,26px);margin-top:10px}
+@media(max-width:920px){#yearLink{padding:6px 10px}}
 #fan{z-index:1;display:block;outline-offset:-5px;transition:filter .3s}
 #fan img{pointer-events:none}
 #fan:hover{filter:brightness(1.15)}
 #yearLink{z-index:2}
-@media(max-width:970px) and (min-width:721px){#fan{right:3vw;width:31vw}}
+@media(min-width:721px){#fan{right:min(3vw,38px);width:min(32vw,425px);bottom:0}#fan img{bottom:-20%}}
 @media(max-width:720px){
  header{padding:24px 0 22px}
  .intro{max-width:65%}
- .intro h1{font-size:clamp(22px,5.6vw,30px);gap:10px 0}
- .intro h1 em{margin-right:8px}
+ .headline{flex-direction:column;align-items:flex-start;gap:12px}.intro h1{font-size:clamp(19px,5.9vw,36px)}
  #fan{width:32vw;right:2vw;bottom:0}
  #fan img{bottom:-2%}
- #yearLink{position:static;margin:0;padding:5px 10px;font-size:11px}
+ #yearLink{align-self:flex-start;margin:0;padding:5px 10px;font-size:11px}
 }
 @media(max-width:510px){
- .intro h1:before{content:"";width:100%;order:2}
- #yearLink{order:3}
- #fan img{bottom:5%}
- #summary{font-size:10px;gap:5px}
+ #fan img{bottom:11%}
 }
 html:has(#flow[open]){overflow:hidden}
 #flow{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background:transparent;color:#fff;border:0;border-radius:0;box-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate;cursor:grab;outline:none}
@@ -368,8 +364,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </defs></svg>
 <main>
 <header><div class="intro"><div class="eyebrow"><svg width="26" height="18" viewBox="0 0 26 18" fill="currentColor"><path fill-rule="evenodd" d="M0 0h26v18H0zM3 3v3h3V3zm0 5v2h3V8zm0 4v3h3v-3zM20 3v3h3V3zm0 5v2h3V8zm0 4v3h3v-3zM9 3v12h8V3z"/></svg> FILM YEARBOOK</div>
-<h1><em>2026</em> 观影年鉴<a href="#year" id="yearLink"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5L17 10 5 17.5Z"/></svg>年度回顾</a></h1>
-<div id="summary"></div></div><button id="fan" aria-label="展开年度回顾"></button></header>
+<div class="headline"><h1 lang="en">Film wrap-up <em>2026</em></h1><a href="#year" id="yearLink"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5L17 10 5 17.5Z"/></svg>年度回顾</a></div>
+</div><button id="fan" aria-label="展开年度回顾"></button></header>
 <section id="ranking" aria-label="观影排名"><div class="heading">
 <div class="tools"><button id="fullscreen" title="全屏显示榜单" aria-label="全屏显示榜单" aria-pressed="false"><svg><use href="#expand"/></svg><span>全屏</span></button><button id="download"><svg><use href="#down"/></svg>导出榜单</button></div></div>
 <div id="board"></div>
@@ -442,10 +438,7 @@ function wall(){
  $('#wall').innerHTML=visible.map(id=>card(id)).join('')
 }
 function render(){
- const planned=films.filter(m=>get(m.id).plan).length, total=films.length-planned, done=state.tiers.flat().length;
- const series=films.filter(m=>m.series&&!get(m.id).plan).length;
- $('#summary').title='已看 '+(total-series)+' 部电影、'+series+' 部或季剧集';
- $('#summary').innerHTML='<span>已看 <b>'+total+'</b> 部</span><i></i><span>未排名 <b>'+(total-done)+'</b> 部</span>'+(planned?'<i></i><span>计划 <b>'+planned+'</b> 部</span>':'');
+ const done=state.tiers.some(row=>row.length);
  $('#board').innerHTML=names.map((name,t)=>'<div class="row" data-target="'+t+'" style="--col:'+colors[t]+'"><button class="label" aria-label="为'+name+'选择电影" title="点击选片">'+name+'</button><div class="lane">'+state.tiers[t].map(i=>card(i,'mini')).join('')+'</div></div>').join('');
  $('#download').disabled=!done;
  wall();fitBoard()
@@ -490,8 +483,8 @@ for(const event of ['fullscreenchange','webkitfullscreenchange']){
  document.addEventListener(event,()=>{if(expanded()&&!nativeFull())displayBoard(false)})
 }
 new ResizeObserver(fitBoard).observe(board);
-const fanIds=[23,5,4,53,40];
-$('#fan').innerHTML=fanIds.map((id,i)=>'<img src="'+get(id).poster+'" style="--i:'+(i-2)+';--n:'+Math.abs(i-2)+'" alt="">').join('');
+const fanIds=[34,45,56,51,52];
+$('#fan').innerHTML=fanIds.map((id,i)=>'<img src="'+get(id).poster+'" style="--i:'+(i-2)+';--n:'+Math.abs(i-2)+'" alt="'+esc(get(id).title)+'">').join('');
 const detail=$('#detail'),picker=$('#picker');
 const viewer=$('#viewer');
 let frame=0;
@@ -758,7 +751,7 @@ $('#download').onclick=async()=>{
  const heights=tiers.map(a=>Math.max(1,Math.ceil(a.length/10))*198+18);
  cv.width=1470;cv.height=heights.reduce((a,b)=>a+b,200);
  ctx.fillStyle='#151517';ctx.fillRect(0,0,cv.width,cv.height);
- ctx.fillStyle='#faf4e8';ctx.font='bold 56px sans-serif';ctx.fillText('2026  观影年鉴',44,95);
+ ctx.fillStyle='#faf4e8';ctx.font='bold 56px sans-serif';ctx.fillText('Film wrap-up 2026',44,95);
  ctx.font='26px sans-serif';ctx.textAlign='right';ctx.fillText(tiers.flat().length+' 部上榜',1426,94);
  let y=146;ctx.textAlign='center';
  tiers.forEach((ids,t)=>{
