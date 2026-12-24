@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="journal">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eee6d8">
+    <meta name="description" content="2026 年 6 月东京五日旅行手册：每日动线、预约、天气、地图、照片与日光一日团。">
+    <title>东京五日散策｜2026.06.18—06.22</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('tokyo-theme');
+        if (['journal', 'planner', 'culture'].includes(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#itinerary">跳到行程正文</a>
+
+    <header class="site-header" id="top">
+      <div class="topbar page-width">
+        <a class="wordmark" href="#top" aria-label="返回页面顶部">
+          <span class="wordmark-mark">TYO</span>
+          <span class="wordmark-copy">Tokyo / 2026</span>
+        </a>
+
+        <div class="theme-switcher" aria-label="页面主题">
+          <span class="theme-label">Theme</span>
+          <button type="button" data-set-theme="journal" aria-pressed="true">Journal</button>
+          <button type="button" data-set-theme="planner" aria-pressed="false">Planner</button>
+          <button type="button" data-set-theme="culture" aria-pressed="false">Culture</button>
+        </div>
+      </div>
+
+      <div class="hero page-width">
+        <div class="hero-copy">
+          <p class="eyebrow">18—22 June 2026 · Tokyo / Nikko</p>
+          <h1>五日东京<br><em>散策手册</em></h1>
+          <p class="hero-lede">从赤坂出发，穿过美术馆、书店街、下北泽和爵士夜，再留一天给日光的山水与神社。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#day-618">开始阅读</a>
+            <a class="button button-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=VIA%20INN%20Prime%20Akasaka" target="_blank" rel="noreferrer">酒店地图 ↗</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="东京站丸之内站舍">
+          <img src="assets/tokyo-station.jpg" alt="东京站丸之内站舍" width="1600" height="1067">
+          <p class="hero-caption">Base: VIA INN Prime 赤坂<br>Weather snapshot: 2026.06.12</p>
+        </div>
+        <div class="hero-facts" id="hero-facts" aria-label="旅行摘要"></div>
+      </div>
+    </header>
+
+    <nav class="day-nav" aria-label="行程日期导航">
+      <div class="page-width day-nav-inner">
+        <a href="#overview">总览</a>
+        <a href="#day-618">06.18</a>
+        <a href="#day-619">06.19</a>
+        <a href="#day-620">06.20</a>
+        <a href="#day-621">06.21</a>
+        <a href="#day-622">06.22</a>
+        <a href="#explore">备选</a>
+        <a href="#pending">待定</a>
+        <a href="#checklist">清单</a>
+      </div>
+    </nav>
+
+    <main id="itinerary">
+      <div id="app" class="page-width" aria-live="polite">
+        <p class="loading">正在整理行程…</p>
+      </div>
+      <noscript>
+        <p class="noscript">此行程页需要 JavaScript 来显示完整内容，请在浏览器设置中启用 JavaScript。</p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-inner">
+        <p>Tokyo Trip · 18—22 June 2026</p>
+        <p>天气更新于 2026 年 6 月 12 日。航班、营业时间与集合信息请在出发前再次确认。</p>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
