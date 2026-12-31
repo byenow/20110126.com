@@ -17,8 +17,6 @@ header{position:relative;overflow:hidden;justify-content:space-between;min-heigh
 h1,h2,h3,p{margin:0}
 h1{font:700 clamp(28px,4.02vw,56px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.045em;white-space:nowrap}
 h1 em{font-style:italic;letter-spacing:-.06em}
-#fan{position:absolute;right:0;bottom:0;width:425px;height:100%;z-index:-1;background:radial-gradient(ellipse at 50% 80%,#81463270,transparent 70%)}
-#fan img{position:absolute;width:26%;height:auto;aspect-ratio:2/3;object-fit:cover;bottom:-20%;left:calc(37% + var(--i)*16%);border:2px solid #f7ecd9;border-radius:4px;transform-origin:bottom center;transform:translateY(calc(var(--n)*10%)) rotate(calc(var(--i)*10deg));box-shadow:-6px 0 18px #0009}
 .top{justify-content:space-between;gap:12px}
 .line{gap:15px}h2{font-size:21px;letter-spacing:-.04em;line-height:1.25}
 .muted{color:var(--dim);font-size:12px}
@@ -49,43 +47,42 @@ h3{font-size:26px;line-height:1.25;letter-spacing:-.03em;margin:5px 0 14px}
 dt{font-size:13px;color:var(--dim)}dl{margin:0;display:grid;grid-template-columns:66px 1fr;row-gap:9px}
 a{color:#ecb699;text-underline-offset:3px}
 @media(max-width:800px){
-main{width:93%}#fan{width:310px;bottom:10px;right:-18px}#fan img{bottom:-14%}
+main{width:93%}
 #wall{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:20px 12px}
 .line{gap:10px}
 }
 @media(max-width:620px){
-main{width:92%}header{padding:24px 0 19px}.eyebrow{font-size:9px;gap:6px;letter-spacing:1.2px}#fan{width:190px;bottom:14px;right:-22px}#fan img{border-width:1px;bottom:-1%}
+main{width:92%}header{padding:24px 0 19px}.eyebrow{font-size:9px;gap:6px;letter-spacing:1.2px}
 #wall{grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:19px 12px}
 .name{font-size:13px;margin-top:7px}
 .top{padding:11px 14px}.nav{gap:5px}
 }
-@media(max-width:420px){#fan{width:148px;right:-8px}#fan img{bottom:4%}.line{gap:7px}}
-@media(max-width:360px){#fan{width:114px}}
+@media(max-width:420px){.line{gap:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-#fan{right:38px}.card{align-self:start}.card .name{white-space:normal;overflow:visible;line-height:1.4}
-@media(max-width:800px){#fan{right:18px}}
-@media(max-width:620px){#fan{right:8px;width:156px}#fan img{bottom:4%}select{padding-right:23px;background-position:right 5px center}dd{word-break:normal;text-wrap:pretty}}
-@media(max-width:420px){#fan{width:125px;right:9px}#fan img{bottom:7%}}
-@media(max-width:375px){#fan{width:100px;right:5px}#fan img{bottom:10%}}
+.card{align-self:start}.card .name{white-space:normal;overflow:visible;line-height:1.4}
 
-#favorites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px);padding:28px 0 32px;border-bottom:1px solid var(--line);margin-bottom:32px}
-.five h2{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.015em;margin:0 0 17px}
-.five h2 i{font:italic 700 35px/.98 Georgia,serif;color:var(--accent)}
-.five h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffffff28,transparent);margin-left:4px}
-.five ol{margin:0;list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(9px,1vw,14px)}
+#favorites{--gap:clamp(10px,1.25vw,16px);display:grid;gap:var(--gap);padding:28px 0 32px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:var(--gap)}
+.five ol{grid-column:span 5;list-style:none;display:flex;gap:var(--gap);margin:0;padding:0}
+.five li{min-width:0;flex:1}
 .five .card{width:100%}
-.five .poster:before{content:attr(data-number);display:flex;align-items:end;position:absolute;z-index:1;inset:58% 0 0;padding:0 0 6% 8%;color:#fff8e9;font:italic 700 clamp(28px,2.85vw,39px)/1 Georgia,serif;text-shadow:0 2px 7px #0008;background:linear-gradient(transparent,#070606b0)}
-@media(max-width:990px){
- #favorites{grid-template-columns:1fr;gap:24px;padding:24px 0;margin-bottom:24px}
- .five ol{gap:clamp(6px,1.8vw,16px)}
- .five .poster:before{font-size:clamp(22px,5.8vw,42px)}
-}
-@media(max-width:620px){
- .five h2{font-size:14px;gap:9px;margin-bottom:12px}
- .five h2 i{font-size:27px}
+.five h2{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:clamp(14px,1.35vw,18px);letter-spacing:.035em;white-space:nowrap}
+.five h2 i{font:italic 700 clamp(48px,6.3vw,84px)/1 Georgia,serif;color:var(--accent)}
+.five h2 svg{width:40%;max-width:70px;stroke:#ff977c;stroke-width:1.4;fill:none;stroke-linejoin:round;margin-top:5px}
+.five[data-owner="Q"] h2{order:1}
+.five[data-owner="Q"] ol{flex-direction:row-reverse}
+.five[data-owner="Q"] h2 svg{transform:scaleX(-1)}
+.poster[data-number]:before{content:attr(data-number);display:flex;align-items:end;position:absolute;z-index:1;inset:60% 0 0;padding:0 0 5% 8%;color:#fff8e9;font:italic 700 clamp(27px,3.8vw,53px)/1 Georgia,serif;text-shadow:0 2px 7px #0008;background:linear-gradient(transparent,#070606b0)}
+@media(max-width:700px){
+ #favorites{--gap:clamp(6px,1.8vw,12px);gap:22px;padding:20px 0 24px;margin-bottom:24px}
+ .five{display:block}
+ .five h2{flex-direction:row;gap:9px;margin-bottom:12px}
+ .five h2 i{font-size:28px}
+ .five h2 svg{width:42px;margin:0}
+ .five[data-owner="Q"] h2{flex-direction:row-reverse}
  .five .poster{border-radius:4px}
- #favorites{gap:19px;padding:19px 0;margin-bottom:20px}
+ .poster[data-number]:before{font-size:clamp(21px,5.5vw,39px)}
 }
 @media(max-width:355px){#wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.reading,html.reading body{overflow:hidden;overscroll-behavior:none}
@@ -203,22 +200,16 @@ button:hover>.stub{transform:rotate(0) scale(1.025)}
 #yearLink svg{width:15px;height:15px;fill:currentColor}
 .headline{display:flex;align-items:center;gap:clamp(14px,1.8vw,26px);margin-top:10px}
 @media(max-width:920px){#yearLink{padding:6px 10px}}
-#fan{z-index:1;display:block;outline-offset:-5px;transition:filter .3s}
-#fan img{pointer-events:none}
-#fan:hover{filter:brightness(1.15)}
-#yearLink{z-index:2}
-@media(min-width:721px){#fan{right:min(3vw,38px);width:min(32vw,425px);bottom:0}#fan img{bottom:-20%}}
+.intro{width:100%}
+.headline{justify-content:space-between}
 @media(max-width:720px){
- header{padding:24px 0 22px}
- .intro{max-width:65%}
- .headline{flex-direction:column;align-items:flex-start;gap:12px}.intro h1{font-size:clamp(19px,5.9vw,36px)}
- #fan{width:32vw;right:2vw;bottom:0}
- #fan img{bottom:-2%}
- #yearLink{align-self:flex-start;margin:0;padding:5px 10px;font-size:11px}
+ header{min-height:0;padding:22px 0}
+ .headline{gap:8px}
+ .intro h1{font-size:clamp(19px,6.5vw,39px)}
+ #yearLink{padding:6px 10px;font-size:11px;gap:4px}
+ #yearLink svg{width:12px;height:12px}
 }
-@media(max-width:510px){
- #fan img{bottom:11%}
-}
+@media(max-width:365px){.intro h1{font-size:6.1vw}#yearLink{padding:5px 7px}}
 html:has(#flow[open]){overflow:hidden}
 #flow{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background:transparent;color:#fff;border:0;border-radius:0;box-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate;cursor:grab;outline:none}
 #flow::backdrop{background:transparent;backdrop-filter:none}
@@ -226,8 +217,7 @@ html:has(#flow[open]){overflow:hidden}
 #flow .light,#flow .scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;will-change:transform,opacity}
 #flow .light{background:radial-gradient(ellipse at 50% 44%,#38201e,#100d11 60%,#09090d)}
 #flow .flight{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#flow .flight img{position:absolute;left:0;top:0;width:var(--base);aspect-ratio:2/3;object-fit:cover;border:2px solid #f7ecd9;border-radius:4px;box-shadow:-6px 0 18px #0009}
-#flow .flight img:nth-child(3){z-index:1}
+#flow .flight .poster{position:absolute;left:0;top:0;will-change:transform,opacity}
 #flow .tile{position:absolute;left:0;top:0;width:var(--base);aspect-ratio:2/3;border-radius:1% / .67%;transform-origin:center;cursor:pointer}
 #flow .tile img,#flow .tile:after{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;object-fit:cover}
 #flow .tile:after{content:"";background:linear-gradient(120deg,#fff1,transparent 35%,#03030a0f),rgba(3,4,8,var(--shade,0));box-shadow:inset 0 0 0 1px #ffffff24}
@@ -363,7 +353,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <main>
 <header><div class="intro"><div class="eyebrow"><svg width="26" height="18" viewBox="0 0 26 18" fill="currentColor"><path fill-rule="evenodd" d="M0 0h26v18H0zM3 3v3h3V3zm0 5v2h3V8zm0 4v3h3v-3zM20 3v3h3V3zm0 5v2h3V8zm0 4v3h3v-3zM9 3v12h8V3z"/></svg> FILM YEARBOOK</div>
 <div class="headline"><h1 lang="en">Film wrap-up <em>2026</em></h1><a href="#year" id="yearLink"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5L17 10 5 17.5Z"/></svg>年度回顾</a></div>
-</div><button id="fan" aria-label="展开年度回顾"></button></header>
+</div></header>
 <div id="favorites"></div>
 <section id="timeline" aria-label="全年观影"><div id="wall"></div></section>
 </main>
@@ -417,12 +407,10 @@ function viewingOrder(a,b){
 }
 const chronology=films.map(m=>get(m.id)).sort(viewingOrder).map(m=>m.id);
 $('#favorites').innerHTML=Object.entries(favorites).map(([owner,ids])=>
- '<section class="five" data-owner="'+owner+'" aria-labelledby="top-'+owner+'"><h2 id="top-'+owner+'"><i>'+owner+'</i> 年度 Top 5</h2>'+
+ '<section class="five" data-owner="'+owner+'" aria-labelledby="top-'+owner+'"><h2 id="top-'+owner+'"><i>'+owner+'</i> 年度 Top 5<svg aria-hidden="true" viewBox="0 0 64 12"><path d="M1 6h61M55 1l7 5-7 5"/></svg></h2>'+
  '<ol>'+ids.map((id,i)=>'<li>'+card(id,i+1)+'</li>').join('')+'</ol></section>'
 ).join('');
 $('#wall').innerHTML=chronology.map(id=>card(id)).join('');
-const fanIds=[34,45,31,51,52];
-$('#fan').innerHTML=fanIds.map((id,i)=>'<img src="'+get(id).mid+'" style="--i:'+(i-2)+';--n:'+Math.abs(i-2)+'" alt="'+esc(get(id).title)+'">').join('');
 const detail=$('#detail');
 const viewer=$('#viewer');
 let frame=0;
@@ -747,13 +735,13 @@ document.addEventListener('keydown',e=>{
 });
 filmRoute();
 (()=>{
- const modal=$('#flow'),fan=$('#fan'),header=$('header'),exit=$('#leaveFlow'),yearLink=$('#yearLink');
+ const modal=$('#flow'),covers=$$('.five .poster'),exit=$('#leaveFlow'),yearLink=$('#yearLink');
  const sky=modal.querySelector('.light'),stage=modal.querySelector('.scene'),credits=modal.querySelector('.credits');
  const title=credits.querySelector('strong'),director=credits.querySelector('span'),date=credits.querySelector('time');
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
  const reel=films.map(m=>get(m.id)).filter(m=>!m.plan).map(m=>({...m,day:m.date||m.mark||''}))
   .sort(viewingOrder);
- const N=reel.length, start=Math.max(0,reel.findIndex(m=>m.id===fanIds[2]));
+ const N=reel.length, start=Math.max(0,reel.findIndex(m=>m.id===31));
  const mod=(x,n=N)=>(x%n+n)%n,clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
  const ease=v=>{const x=clamp(v);return x*x*(3-2*x)};
  let pos=start,target=start,velocity=0,direction=0,frame=0,last=0,drag,timeout,from,origins;
@@ -778,13 +766,7 @@ filmRoute();
   small=Math.max(.091*w,.116*h);
   modal.style.setProperty('--base',base+'px');
   credits.style.top=(center+base*.75+Math.max(10,Math.min(24,h*.028)))+'px';
-  const rect=fan.getBoundingClientRect();
-  origins=Array.from(fan.children,(img,i)=>{
-   const width=img.offsetWidth,height=img.offsetHeight,r=(i-2)*10,rad=r*Math.PI/180;
-   const foot=rect.y+img.offsetTop+height+Math.abs(i-2)*.1*height;
-   return {x:rect.x+img.offsetLeft+width/2+Math.sin(rad)*height/2,y:foot-Math.cos(rad)*height/2,
-    width,r}
-  });
+  origins=covers.map(el=>el.getBoundingClientRect());
   if(tiles.length)draw()
  }
  function makeTile(m,i){
@@ -847,19 +829,19 @@ filmRoute();
  }
  if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:900});
  else setTimeout(prepare,120);
- // Keep the whole wall stationary behind the five moving covers.
+ // Start the transition from the two visible Top 5 rows.
  const flight=document.createElement('div');
  flight.className='flight';flight.setAttribute('aria-hidden','true');
  modal.insertBefore(flight,exit);
- const flyers=Array.from(fan.children,img=>{
-  const clone=img.cloneNode();clone.removeAttribute('style');flight.append(clone);return clone
+ const flyers=covers.map(cover=>{
+  const clone=cover.cloneNode(true);flight.append(clone);return clone
  });
  let effects=[];
  function finish(){
   for(const a of effects)a.cancel();
   effects=[];flight.hidden=true;
   if(direction<0){
-   fan.style.visibility='';modal.close();from?.focus({preventScroll:true})
+   for(const el of covers)el.style.visibility='';modal.close();from?.focus({preventScroll:true})
   }
   direction=0
  }
@@ -878,20 +860,17 @@ filmRoute();
   };
   flight.hidden=false;
   const smooth='cubic-bezier(.37,.02,.18,1)';
-  const clip=h-header.getBoundingClientRect().bottom;
-  animate(flight,[{transform:'translateY('+(-clip)+'px)'},{transform:'translateY(0px)'}],smooth);
   animate(sky,[{opacity:0},{opacity:1,offset:.61},{opacity:1}]);
   animate(stage,[{opacity:0,transform:'scale(.83)'},{opacity:0,offset:.2},{opacity:1,transform:'scale(1)'}],smooth);
   animate(credits,[{opacity:0,transform:'translateY(16px)'},{opacity:0,offset:.57},{opacity:1,transform:'translateY(0px)'}]);
   animate(exit,[{opacity:0},{opacity:0,offset:.7},{opacity:.72}]);
   flyers.forEach((img,i)=>{
-   const o=origins[i],slot=i-2;
-   const x=w/2+slot*Math.min(small*1.14,w*.21),y=slot?h*.475:center;
-   const size=slot?Math.max(small,base*.51):base;
-   const pose=(x,y,r,s)=>'translate3d('+(x-base/2)+'px,'+(y-base*.75)+'px,0) rotate('+r+'deg) scale('+s/base+')';
-   animate(img,[{transform:pose(o.x,o.y+clip,o.r,o.width)},{transform:pose(x,y,slot*3,size)}],smooth);
-   const lead=slot ? .26 : (reel[index].id===fanIds[i] ? .74 : .41);
-   animate(img,[{opacity:1},{opacity:1,offset:lead},{opacity:0,offset:slot ? .67 : .96},{opacity:0}])
+   const o=origins[i],side=i<5?1:-1;
+   img.style.width=o.width+'px';
+   const dx=side*Math.min(w*.28,330),dy=(center-o.top-o.height/2)*.57;
+   const pose=(x,y,s)=>'translate3d('+x+'px,'+y+'px,0) scale('+s+')';
+   animate(img,[{transform:pose(o.left,o.top,1)},{transform:pose(o.left+dx,o.top+dy,.72)}],smooth);
+   animate(img,[{opacity:1},{opacity:1,offset:.09},{opacity:0,offset:.54},{opacity:0}])
   });
   // Submit the first paint before starting the shared animation clock.
   const group=effects;
@@ -906,7 +885,7 @@ filmRoute();
   if(window.scrollY>0)window.scrollTo(0,0);
   prepare();pos=target=start;velocity=0;
   modal.showModal();modal.focus({preventScroll:true});measure();sharpen(index);
-  fan.style.visibility='hidden';transition(1)
+  for(const el of covers)el.style.visibility='hidden';transition(1)
  }
  function closeReview(){
   if(!modal.open)return;
@@ -919,11 +898,11 @@ filmRoute();
  function turn(delta){if(!direction&&!drag)jump(target+delta)}
  modal.oncancel=e=>{e.preventDefault();closeReview()};
  exit.onclick=closeReview;
- for(const el of [fan,yearLink])el.onclick=e=>{
+ yearLink.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
   if(location.hash!=='#year')history.pushState(null,'','#year');
-  openReview(el)
+  openReview(yearLink)
  };
  window.addEventListener('resize',measure);
  window.addEventListener('hashchange',()=>location.hash==='#year'?openReview(yearLink):closeReview());
