@@ -75,12 +75,10 @@ main{width:92%}header{padding:24px 0 19px}.eyebrow{font-size:9px;gap:6px;letter-
 .five h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffffff28,transparent);margin-left:4px}
 .five ol{margin:0;list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(9px,1vw,14px)}
 .five .card{width:100%}
-.five .name{font-size:clamp(12px,.96vw,12.8px);letter-spacing:-.025em;text-wrap:balance}
 .five .poster:before{content:attr(data-number);display:flex;align-items:end;position:absolute;z-index:1;inset:58% 0 0;padding:0 0 6% 8%;color:#fff8e9;font:italic 700 clamp(28px,2.85vw,39px)/1 Georgia,serif;text-shadow:0 2px 7px #0008;background:linear-gradient(transparent,#070606b0)}
 @media(max-width:990px){
  #favorites{grid-template-columns:1fr;gap:24px;padding:24px 0;margin-bottom:24px}
  .five ol{gap:clamp(6px,1.8vw,16px)}
- .five .name{font-size:clamp(11px,2.6vw,14px)}
  .five .poster:before{font-size:clamp(22px,5.8vw,42px)}
 }
 @media(max-width:620px){
@@ -410,7 +408,7 @@ function card(id,number){
  const slot=number?' data-number="'+number+'"':'';
  return '<button class="card" data-id="'+id+'" title="'+title+'" aria-label="'+(number?'第 '+number+' 名，':'')+title+'">'+
   '<span class="poster"'+slot+'><img draggable="false" decoding="async" '+(number?'':'loading="lazy" ')+'alt="" src="'+m.mid+'"></span>'+
-  '<span class="name">'+title+'</span></button>'
+  (number?'':'<span class="name">'+title+'</span>')+'</button>'
 }
 function viewingOrder(a,b){
  const dayA=a.date||a.mark,dayB=b.date||b.mark;
