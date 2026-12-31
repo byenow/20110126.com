@@ -73,7 +73,6 @@ main{width:92%}header{padding:24px 0 19px}.eyebrow{font-size:9px;gap:6px;letter-
 .five[data-owner="Q"] h2{order:1}
 .five[data-owner="Q"] ol{flex-direction:row-reverse}
 .five[data-owner="Q"] h2 svg{transform:scaleX(-1)}
-.poster[data-number]:before{content:attr(data-number);display:flex;align-items:end;position:absolute;z-index:1;inset:60% 0 0;padding:0 0 5% 8%;color:#fff8e9;font:italic 700 clamp(27px,3.8vw,53px)/1 Georgia,serif;text-shadow:0 2px 7px #0008;background:linear-gradient(transparent,#070606b0)}
 @media(max-width:700px){
  #favorites{--gap:clamp(6px,1.8vw,12px);gap:22px;padding:20px 0 24px;margin-bottom:24px}
  .five{display:block}
@@ -82,7 +81,6 @@ main{width:92%}header{padding:24px 0 19px}.eyebrow{font-size:9px;gap:6px;letter-
  .five h2 svg{width:42px;margin:0}
  .five[data-owner="Q"] h2{flex-direction:row-reverse}
  .five .poster{border-radius:4px}
- .poster[data-number]:before{font-size:clamp(21px,5.5vw,39px)}
 }
 @media(max-width:355px){#wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.reading,html.reading body{overflow:hidden;overscroll-behavior:none}
@@ -393,12 +391,11 @@ function ticketCaption(s){
 const root=document.documentElement;
 let current,blockUntil=0;
 const favorites={Z:[11,34,69,45,56],Q:[34,27,45,52,59]};
-function card(id,number){
+function card(id,featured=false){
  const m=get(id),title=esc(m.title);
- const slot=number?' data-number="'+number+'"':'';
- return '<button class="card" data-id="'+id+'" title="'+title+'" aria-label="'+(number?'第 '+number+' 名，':'')+title+'">'+
-  '<span class="poster"'+slot+'><img draggable="false" decoding="async" '+(number?'':'loading="lazy" ')+'alt="" src="'+m.mid+'"></span>'+
-  (number?'':'<span class="name">'+title+'</span>')+'</button>'
+ return '<button class="card" data-id="'+id+'" title="'+title+'" aria-label="'+title+'">'+
+  '<span class="poster"><img draggable="false" decoding="async" '+(featured?'':'loading="lazy" ')+'alt="" src="'+m.mid+'"></span>'+
+  (featured?'':'<span class="name">'+title+'</span>')+'</button>'
 }
 function viewingOrder(a,b){
  const dayA=a.date||a.mark,dayB=b.date||b.mark;
@@ -408,7 +405,7 @@ function viewingOrder(a,b){
 const chronology=films.map(m=>get(m.id)).sort(viewingOrder).map(m=>m.id);
 $('#favorites').innerHTML=Object.entries(favorites).map(([owner,ids])=>
  '<section class="five" data-owner="'+owner+'" aria-labelledby="top-'+owner+'"><h2 id="top-'+owner+'"><i>'+owner+'</i> 年度 Top 5<svg aria-hidden="true" viewBox="0 0 64 12"><path d="M1 6h61M55 1l7 5-7 5"/></svg></h2>'+
- '<ol>'+ids.map((id,i)=>'<li>'+card(id,i+1)+'</li>').join('')+'</ol></section>'
+ '<ol>'+ids.map(id=>'<li>'+card(id,true)+'</li>').join('')+'</ol></section>'
 ).join('');
 $('#wall').innerHTML=chronology.map(id=>card(id)).join('');
 const detail=$('#detail');
