@@ -943,7 +943,7 @@ filmRoute();
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
  const reel=films.map(m=>get(m.id)).filter(m=>!m.plan).map(m=>({...m,day:m.date||m.mark||''}))
   .sort(viewingOrder);
- const N=reel.length, start=Math.max(0,reel.findIndex(m=>m.id===31));
+ const N=reel.length, start=0;
  const mod=(x,n=N)=>(x%n+n)%n,clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
  const ease=v=>{const x=clamp(v);return x*x*(3-2*x)};
  let pos=start,target=start,velocity=0,direction=0,frame=0,last=0,drag,timeout,from,origins;
