@@ -560,17 +560,19 @@ function renderFavorites(owner,heading){
   '<ol>'+ids.map(id=>'<li>'+card(id,true)+'</li>').join('')+'</ol>';
  const scenes=row.querySelector('.scenery'),items=row.querySelectorAll('li');
  const title=row.querySelector('.heroTitle span'),credit=row.querySelector('.heroTitle small');
- let selected=-1;
+ let selected=-1,previewed=-1;
  function select(index){
   if(index===selected)return;
   const m=get(ids[index]);
   if(selected!==-1){
    items[selected].classList.remove('active');
+   items[selected].querySelector('button').removeAttribute('aria-current');
    scenes.children[selected].classList.remove('on')
   }
   title.textContent=m.title;
   credit.textContent=m.director+'　·　'+m.year;
   items[index].classList.add('active');
+  items[index].querySelector('button').setAttribute('aria-current','true');
   scenes.children[index].classList.add('on');
   selected=index
  }
@@ -578,10 +580,16 @@ function renderFavorites(owner,heading){
   const img=new Image();
   img.alt='';img.decoding='async';img.fetchPriority=i===0?'high':'low';img.src=get(ids[i]).backdrop;img.dataset.film=ids[i];
   scenes.append(img);
-  li.addEventListener('pointerenter',()=>select(i));
-  li.addEventListener('focusin',()=>select(i))
+  const button=li.querySelector('button');
+  button.addEventListener('click',e=>{
+   if(performance.now()<blockUntil)return;
+   if(previewed===i){previewed=-1;return}
+   e.stopPropagation();
+   select(i);
+   previewed=i
+  })
  });
- // Slide along the covers to preview scenes on touchscreens. A tap opens details.
+ // A swipe previews the covers without counting as a first tap.
  const strip=row.querySelector('ol');
  let touch=null;
  strip.addEventListener('pointerdown',e=>{
@@ -593,6 +601,7 @@ function renderFavorites(owner,heading){
   if(!touch.sliding){
    if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
    if(Math.abs(dy)>Math.abs(dx)){touch=null;return}
+   previewed=-1;
    touch.sliding=true;
    strip.setPointerCapture(e.pointerId)
   }
